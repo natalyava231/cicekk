@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #09060d;
+}
+
+.scene {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+svg {
+    width: min(100%, 650px);
+    height: 100%;
+}
+
+.stem {
+    fill: none;
+    stroke: #527b4d;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: grow 3s ease forwards;
+}
+
+.branch {
+    animation-delay: 1.5s;
+}
+
+@keyframes grow {
+    to { stroke-dashoffset: 0; }
+}
+
+.leaf {
+    fill: #416b43;
+    stroke: #8aa878;
+    stroke-width: 1;
+    transform-box: fill-box;
+    transform-origin: 0% 50%;
+    animation: leafGrow 1.8s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes leafGrow {
+    from { opacity: 0; transform: scale(0); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Animasiya yalnız daxili qrupa tətbiq olunur */
+.flower {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    opacity: 0;
+    animation: bloom 2.5s ease-out forwards,
+               sway 5s ease-in-out 2.5s infinite;
+}
+
+.flower.left {
+    animation-delay: 4s, 6.5s;
+}
+
+.flower.middle {
+    animation-delay: 3.7s, 6.2s;
+}
+
+.flower.right {
+    animation-delay: 4.5s, 7s;
+}
+
+@keyframes bloom {
+    0% { opacity: 0; transform: scale(.05); }
+    70% { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sway {
+    0%, 100% { rotate: -2deg; }
+    50% { rotate: 2deg; }
+}
+
+.petal {
+    fill: url(#pink);
+    stroke: #f5b6d7;
+    stroke-width: 1.2;
+    filter: url(#glow);
+}
+
+.vein {
+    fill: none;
+    stroke: rgba(255,240,248,.55);
+    stroke-width: 1;
+}
+
+.center {
+    fill: #f6d38b;
+    filter: url(#glow);
+}
+
+.stars circle {
+    fill: #ffe5f5;
+    animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+.stars circle:nth-child(2n) {
+    animation-delay: 1s;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; }
+    to { opacity: .9; }
+}
+
+.glow {
+    fill: url(#light);
+}
+</style>
+</head>
+
+<body>
+<div class="scene">
+<svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid meet">
+
+<defs>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff0fa"/>
+        <stop offset="35%" stop-color="#efa0c8"/>
+        <stop offset="70%" stop-color="#c85e9c"/>
+        <stop offset="100%" stop-color="#81365e"/>
+    </linearGradient>
+
+    <radialGradient id="light">
+        <stop offset="0%" stop-color="#f28fbe" stop-opacity=".25"/>
+        <stop offset="100%" stop-color="#f28fbe" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="glow">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+    </filter>
+</defs>
+
+<ellipse class="glow" cx="300" cy="340" rx="270" ry="260"/>
+
+<g class="stars">
+    <circle cx="75" cy="110" r="2"/>
+    <circle cx="160" cy="180" r="1.5"/>
+    <circle cx="270" cy="90" r="2"/>
+    <circle cx="430" cy="130" r="1.5"/>
+    <circle cx="530" cy="220" r="2"/>
+    <circle cx="100" cy="390" r="1.5"/>
+    <circle cx="490" cy="420" r="2"/>
+    <circle cx="350" cy="290" r="1.5"/>
+    <circle cx="210" cy="290" r="2"/>
+</g>
+
+<!-- Main stem -->
+<path class="stem"
+      d="M300 790
+         C300 700 300 620 300 550
+         C300 500 300 440 300 400"/>
+
+<!-- Left branch -->
+<path class="stem branch"
+      d="M300 570
+         C260 500 190 430 125 350
+         C110 330 100 300 95 270"/>
+
+<!-- Middle branch -->
+<path class="stem branch"
+      d="M300 520
+         C300 450 300 380 300 310
+         C300 280 300 250 300 225"/>
+
+<!-- Right branch -->
+<path class="stem branch"
+      d="M300 570
+         C350 500 420 430 475 350
+         C490 325 500 300 505 270"/><!-- Leaves -->
+<g>
+    <path class="leaf" style="animation-delay:2.5s"
+          d="M300 690 Q225 620 175 640 Q225 690 300 690Z"/>
+
+    <path class="leaf" style="animation-delay:2.8s"
+          d="M300 730 Q370 650 425 670 Q370 730 300 730Z"/>
+
+    <path class="leaf" style="animation-delay:3s"
+          d="M300 600 Q230 535 190 555 Q240 610 300 600Z"/>
+
+    <path class="leaf" style="animation-delay:3.2s"
+          d="M300 625 Q370 555 415 570 Q360 630 300 625Z"/>
+</g>
+
+<!-- LEFT LILY: position stays fixed -->
+<g transform="translate(95 270)">
+    <g class="flower left">
+        <ellipse class="glow" cx="0" cy="-25" rx="90" ry="90"/>
+
+        <ellipse class="petal" cx="0" cy="-35" rx="19" ry="55"/>
+        <ellipse class="petal" cx="-32" cy="-25" rx="19" ry="53"
+                 transform="rotate(-48 -32 -25)"/>
+        <ellipse class="petal" cx="32" cy="-25" rx="19" ry="53"
+                 transform="rotate(48 32 -25)"/>
+        <ellipse class="petal" cx="-26" cy="5" rx="18" ry="48"
+                 transform="rotate(-105 -26 5)"/>
+        <ellipse class="petal" cx="26" cy="5" rx="18" ry="48"
+                 transform="rotate(105 26 5)"/>
+
+        <path class="vein" d="M0 -5 L0 -80 M-15 0 L-35 -55 M15 0 L35 -55"/>
+        <circle class="center" cx="0" cy="-12" r="5"/>
+
+        <g stroke="#f5d18c" stroke-width="2" fill="none">
+            <path d="M0 -12 L-15 -55 M0 -12 L15 -55 M0 -12 L0 -65"/>
+        </g>
+        <g fill="#f6d38b">
+            <circle cx="-15" cy="-55" r="3"/>
+            <circle cx="15" cy="-55" r="3"/>
+            <circle cx="0" cy="-65" r="3"/>
+        </g>
+    </g>
+</g>
+
+<!-- MIDDLE LILY -->
+<g transform="translate(300 225)">
+    <g class="flower middle">
+        <ellipse class="glow" cx="0" cy="-25" rx="100" ry="100"/>
+
+        <ellipse class="petal" cx="0" cy="-40" rx="21" ry="62"/>
+        <ellipse class="petal" cx="-34" cy="-27" rx="20" ry="57"
+                 transform="rotate(-48 -34 -27)"/>
+        <ellipse class="petal" cx="34" cy="-27" rx="20" ry="57"
+                 transform="rotate(48 34 -27)"/>
+        <ellipse class="petal" cx="-28" cy="5" rx="19" ry="52"
+                 transform="rotate(-105 -28 5)"/>
+        <ellipse class="petal" cx="28" cy="5" rx="19" ry="52"
+                 transform="rotate(105 28 5)"/>
+
+        <path class="vein" d="M0 -5 L0 -90 M-15 0 L-38 -65 M15 0 L38 -65"/>
+        <circle class="center" cx="0" cy="-12" r="5"/>
+
+        <g stroke="#f5d18c" stroke-width="2" fill="none">
+            <path d="M0 -12 L-16 -62 M0 -12 L16 -62 M0 -12 L0 -75"/>
+        </g>
+        <g fill="#f6d38b">
+            <circle cx="-16" cy="-62" r="3"/>
+            <circle cx="16" cy="-62" r="3"/>
+            <circle cx="0" cy="-75" r="3"/>
+        </g>
+    </g>
+</g>
+
+<!-- RIGHT LILY -->
+<g transform="translate(505 270)">
+    <g class="flower right">
+        <ellipse class="glow" cx="0" cy="-25" rx="90" ry="90"/>
+
+        <ellipse class="petal" cx="0" cy="-35" rx="19" ry="55"/>
+        <ellipse class="petal" cx="-32" cy="-25" rx="19" ry="53"
+                 transform="rotate(-48 -32 -25)"/>
+        <ellipse class="petal" cx="32" cy="-25" rx="19" ry="53"
+                 transform="rotate(48 32 -25)"/>
+        <ellipse class="petal" cx="-26" cy="5" rx="18" ry="48"
+                 transform="rotate(-105 -26 5)"/>
+        <ellipse class="petal" cx="26" cy="5" rx="18" ry="48"
+                 transform="rotate(105 26 5)"/>
+
+        <path class="vein" d="M0 -5 L0 -80 M-15 0 L-35 -55 M15 0 L35 -55"/>
+        <circle class="center" cx="0" cy="-12" r="5"/>
+
+        <g stroke="#f5d18c" stroke-width="2" fill="none">
+            <path d="M0 -12 L-15 -55 M0 -12 L15 -55 M0 -12 L0 -65"/>
+        </g>
+        <g fill="#f6d38b">
+            <circle cx="-15" cy="-55" r="3"/>
+            <circle cx="15" cy="-55" r="3"/>
+            <circle cx="0" cy="-65" r="3"/>
+        </g>
+    </g>
+</g>
+
+</svg>
+</div>
+</body>
+</html>
